@@ -302,6 +302,10 @@ body { background-color:#75d7ef; background-image:radial-gradient(circle at 12px
 
 /* 金門小島像素背景與新版關卡微調。 */
 body { background:#64c9ef url('assets/backgrounds/kinmen-island-pixel.png?v=20260815-1') center bottom/cover fixed no-repeat; }
+.copyright-notice { width:min(1180px,94vw);margin:0 auto 28px;padding:14px 18px;background:#fffdf2;border:4px solid #17223b;box-shadow:5px 5px 0 #31508b;text-align:center;font-size:14px;line-height:1.7; }
+.copyright-notice p { margin:0; }
+.copyright-notice a { color:#174ea6;text-underline-offset:3px; }
+.copyright-notice a:hover,.copyright-notice a:focus-visible { color:#b53246; }
 main { position:relative; }
 .setup-panel,.player-strip,.map-panel,.game-board,.guide-heading,.guide-card,.final-results { backdrop-filter:none; }
 .avatar-card { padding:10px; }.avatar-card .avatar-art { aspect-ratio:1/1.12; }.avatar-card strong,.avatar-card small { display:none; }
