@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>風獅爺大冒險｜金門五鄉鎮挑戰</title>
+  <link rel="stylesheet" href="style.css?v=20260815-1">
+  <link rel="stylesheet" href="style-fixes.css?v=20260815-12">
+</head>
+<body>
+  <header class="game-bar">
+    <div class="brand"><span class="brand-badge" aria-hidden="true">獅</span><span>風獅爺大冒險</span><small>金門探險隊</small></div>
+    <div class="hud">
+      <span>關卡 <b id="stageHud">—</b></span>
+      <span>生命 <b id="livesHud">♥♥♥</b></span>
+      <span>打賞金 <b id="scoreHud">0</b></span>
+      <span>稱號 <b id="titleHud">迷彩新兵</b></span>
+    </div>
+  </header>
+
+  <main>
+    <section id="hub" class="screen active" aria-labelledby="homeTitle">
+      <div class="hero-card pixel-panel">
+        <div class="hero-copy">
+          <p class="eyebrow">金門守護者召集令</p>
+          <h1 id="homeTitle"><span>風獅爺</span><br>大冒險</h1>
+          <p class="hero-lead">跟著 Q 版風獅爺走遍金門，完成五種眼力與記憶挑戰！</p>
+          <div class="hero-actions">
+            <button id="homeStartBtn" class="start-btn" type="button">建立探險隊 <span aria-hidden="true">▶</span></button>
+          </div>
+          <div class="legend"><span>答對 ＋500</span><span>完成關卡 ＋900</span><span>共 5 種玩法</span></div>
+        </div>
+        <div class="pixel-float pixel-float-one" aria-hidden="true"></div>
+        <div class="pixel-float pixel-float-two" aria-hidden="true"></div>
+      </div>
+
+    </section>
+
+    <section id="setup" class="screen setup-screen" aria-labelledby="setupTitle">
+      <div class="setup-panel pixel-panel">
+        <button id="setupBackBtn" class="pixel-btn ghost" type="button">← 返回首頁</button>
+        <p class="eyebrow">CREATE YOUR EXPLORER</p>
+        <h1 id="setupTitle">建立歐亞水獺探險隊</h1>
+        <label class="name-field" for="playerName"><span>你的探險名字</span><input id="playerName" maxlength="5" autocomplete="off" placeholder="請輸入名字" aria-describedby="nameHint"><small id="nameHint">最多 5 個字，不需要填寫真實姓名。</small></label>
+        <fieldset class="avatar-fieldset"><legend>選擇一隻歐亞水獺</legend><div class="avatar-grid">
+          <label class="avatar-card" aria-label="選擇拿放大鏡的歐亞水獺"><input type="radio" name="avatar" value="scope" checked><span class="avatar-art avatar-scope" aria-hidden="true"></span></label>
+          <label class="avatar-card" aria-label="選擇拿地圖的歐亞水獺"><input type="radio" name="avatar" value="map"><span class="avatar-art avatar-map" aria-hidden="true"></span></label>
+          <label class="avatar-card" aria-label="選擇拿相機的歐亞水獺"><input type="radio" name="avatar" value="camera"><span class="avatar-art avatar-camera" aria-hidden="true"></span></label>
+        </div></fieldset>
+        <p id="setupError" class="setup-error" aria-live="polite"></p>
+        <button id="enterMapBtn" class="pixel-btn setup-submit" type="button">進入金門地圖 ▶</button>
+      </div>
+    </section>
+
+    <section id="map" class="screen map-screen" aria-labelledby="mapTitle">
+      <div class="player-strip pixel-panel"><span id="mapAvatar" class="mini-player avatar-scope" aria-hidden="true"></span><div><small>探險隊員</small><strong id="mapPlayerName">玩家</strong></div><div class="map-progress"><span>五鄉鎮進度</span><b id="mapProgress">0／5</b></div><button id="openGuideBtn" class="guide-btn" type="button">風獅爺圖鑑 ＋</button></div>
+      <div class="level-heading">
+        <div><p class="eyebrow">KINMEN ADVENTURE MAP</p><h1 id="mapTitle">選擇冒險關卡</h1></div>
+        <p>完成五個鄉鎮，守護金門！</p>
+      </div>
+      <div class="town-grid" id="townGrid">
+        <button class="town-card jinning" data-mode="connect"><span class="stage-num">01</span><strong>金寧鄉</strong><em>風獅爺對對碰</em><small>圖片 × 名稱</small></button>
+        <button class="town-card jinsha" data-mode="flip"><span class="stage-num">02</span><strong>金沙鎮</strong><em>風獅爺翻翻樂</em><small>先記十秒再配對</small></button>
+        <button class="town-card jinhu" data-mode="quiz"><span class="stage-num">03</span><strong>金湖鎮</strong><em>風獅爺猜猜看</em><small>三選一挑戰</small></button>
+        <button class="town-card jincheng" data-mode="sequence"><span class="stage-num">04</span><strong>金城鎮</strong><em>風獅爺點點名</em><small>記住出現順序</small></button>
+        <button class="town-card lieyu" data-mode="hunt"><span class="stage-num">05</span><strong>烈嶼鄉</strong><em>風獅爺碎片謎</em><small>看四分之一猜答案</small></button>
+      </div>
+      <section class="map-panel pixel-panel">
+        <div class="map-copy">
+          <p class="eyebrow">邊玩邊認識金門</p>
+          <h2>金門五鄉鎮位置圖</h2>
+          <p>每次選關前，先找找看這個鄉鎮位在金門的哪裡。</p>
+        </div>
+        <img src="截圖 2026-08-15 上午11.11.57.png?v=20260815-7" alt="金門五鄉鎮位置圖：烈嶼、金城、金寧、金湖、金沙">
+      </section>
+      <p class="source-note">正式版題目取自金門風獅爺圖鑑；完成的鄉鎮會蓋上過關標記。</p>
+    </section>
+
+    <section id="guide" class="screen guide-screen" aria-labelledby="guideTitle">
+      <div class="guide-heading">
+        <button id="guideBackBtn" class="pixel-btn ghost" type="button">← 回到金門地圖</button>
+        <div>
+          <p class="eyebrow">WIND LION COLLECTION</p>
+          <h1 id="guideTitle">風獅爺圖鑑</h1>
+          <p>點選任一張圖鑑卡，就能放大圖片與名稱，仔細觀察每一尊風獅爺。</p>
+        </div>
+        <div class="guide-count"><strong id="guideCount">30</strong><span>尊風獅爺</span></div>
+      </div>
+      <div class="guide-tip"><span aria-hidden="true">◎</span><strong>自學小提示：</strong>放大後，先觀察表情、姿勢、顏色與身上的裝飾，再讀出它的名稱。</div>
+      <div id="guideGrid" class="guide-grid"></div>
+    </section>
+
+    <section id="game" class="screen">
+      <div class="game-heading">
+        <button id="backBtn" class="pixel-btn ghost">← 返回金門地圖</button>
+        <div><p id="townLabel" class="eyebrow"></p><h2 id="modeTitle"></h2></div>
+        <div id="progressLabel" class="progress-pill">準備中</div>
+      </div>
+      <div id="instructions" class="instruction"></div>
+      <div id="gameBoard" class="game-board pixel-panel"></div>
+      <div id="feedback" class="feedback" aria-live="polite"></div>
+    </section>
+
+    <section id="ending" class="screen ending-screen" aria-labelledby="endingTitle">
+      <div id="endingMovie" class="ending-movie pixel-panel">
+        <div class="ending-scene" aria-hidden="true"></div>
+        <div class="ending-curtain ending-curtain-left"></div><div class="ending-curtain ending-curtain-right"></div>
+        <div class="ending-message"><p class="eyebrow">ALL TOWNS CLEAR</p><h1 id="endingTitle">金門守護任務完成！</h1><p><span id="endingPlayerName">探險家</span>與歐亞水獺探險隊，找回了五鄉鎮的守護力量。</p></div>
+        <button id="skipEndingBtn" class="skip-ending" type="button">略過動畫</button>
+      </div>
+      <div id="finalResults" class="final-results pixel-panel" hidden>
+        <p class="eyebrow">TOP PLAYERS</p><h1>排行榜</h1>
+        <div class="final-score"><span>本次打賞金</span><strong id="finalScore">0</strong><small id="finalTitle">迷彩新兵</small></div>
+        <div class="leaderboard"><h2>前十名玩家</h2><p id="leaderboardNote">正在整理排行榜……請使用遊戲暱稱，不要填寫真實姓名。</p><ol id="leaderboardList"></ol></div>
+        <button id="returnHomeBtn" class="pixel-btn" type="button">返回遊戲首頁</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="eventOverlay" class="overlay" hidden>
+    <div class="event-card pixel-panel">
+      <div class="event-icon" id="eventIcon">?</div>
+      <p id="eventType" class="eyebrow"></p>
+      <h2 id="eventTitle"></h2>
+      <p id="eventText"></p>
+      <strong id="eventScore"></strong>
+      <div class="result-actions event-actions">
+        <button id="againBtn" class="pixel-btn">再玩一次</button>
+        <button id="chooseBtn" class="pixel-btn secondary">選擇其他鄉鎮</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="resultOverlay" class="overlay" hidden>
+    <div class="result-card pixel-panel">
+      <div class="result-otter"></div>
+      <p class="eyebrow">鄉鎮挑戰完成</p>
+      <h2 id="resultTitle">任務成功！</h2>
+      <p id="resultSummary"></p>
+      <div class="result-actions">
+        <button id="resultNextBtn" class="pixel-btn">查看神祕事件</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="questionOverlay" class="overlay" hidden>
+    <div class="question-card pixel-panel">
+      <div class="giant-question">?</div>
+      <p class="eyebrow">神祕事件即將發生</p>
+      <h2>會是機會，還是命運？</h2>
+      <button id="questionNextBtn" class="pixel-btn secondary">翻開卡片</button>
+    </div>
+  </div>
+
+  <div id="answerOverlay" class="overlay answer-overlay" hidden>
+    <div class="answer-result pixel-panel">
+      <div id="answerVisual" class="answer-visual"></div>
+      <div class="answer-copy">
+        <p id="answerKicker" class="eyebrow"></p>
+        <h2 id="answerTitle"></h2>
+        <p id="answerChosen"></p>
+        <p id="answerCorrect"></p>
+        <strong id="answerPoints"></strong>
+        <button id="answerContinueBtn" class="pixel-btn">繼續配對</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="guideOverlay" class="overlay guide-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="guideDetailName">
+    <div class="guide-detail pixel-panel">
+      <button id="guideCloseBtn" class="guide-close" type="button" aria-label="關閉放大圖鑑">×</button>
+      <div class="guide-detail-image"><img id="guideDetailImage" src="" alt=""></div>
+      <div class="guide-detail-copy">
+        <p class="eyebrow">風獅爺圖鑑</p>
+        <h2 id="guideDetailName"></h2>
+        <p class="guide-look"><strong>觀察任務</strong><br>仔細看看它的表情、姿勢、顏色和身上的裝飾。你發現了什麼特色？</p>
+        <p id="guidePosition" class="guide-position"></p>
+        <div class="guide-detail-actions">
+          <button id="guidePrevBtn" class="pixel-btn secondary" type="button">← 上一尊</button>
+          <button id="guideNextBtn" class="pixel-btn" type="button">下一尊 →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="leaderboard-config.js?v=20260815-1"></script>
+  <script src="game.js?v=20260815-15"></script>
+</body>
+</html>

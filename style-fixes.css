@@ -1,0 +1,488 @@
+/* 題目圖片統一為直式 3:4；保留完整石獅子，遮住來源圖內的小字，名稱由遊戲資料獨立顯示。 */
+.lion {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  display: grid;
+  place-items: center;
+  padding: 5%;
+  background: #050505;
+}
+
+.lion::after {
+  display: none;
+}
+
+.lion img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: auto;
+}
+
+.hunt-options .choice-card > strong {
+  display: block;
+  padding: 8px 4px;
+  font-size: 15px;
+}
+
+/* 水獺改用獨立透明圖，不再以整張角色表的百分比背景定位。 */
+.mini-otter,
+.otter-hero,
+.result-otter {
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  image-rendering: pixelated;
+}
+
+.mini-otter {
+  background-image: url('assets/otters/fish.png?v=20260815-5');
+}
+
+.otter-hero {
+  background-image: url('assets/otters/magnifier.png?v=20260815-5');
+}
+
+.result-otter {
+  background-image: url('assets/otters/flag.png?v=20260815-5');
+}
+
+/* 所有主要藍色、黃色操作按鈕改為適合兒童閱讀的大字。 */
+.pixel-btn {
+  min-height: 72px;
+  padding: 16px 26px;
+  font-size: 32px !important;
+  font-weight: 900 !important;
+  line-height: 1.2;
+}
+
+/* 連連看名稱是主要閱讀內容：桌機由原約 16px 放大四倍為 64px。 */
+.name-card {
+  min-height: 150px;
+  padding: 18px 10px;
+  font-size: 64px !important;
+  font-weight: 900;
+  line-height: 1.15;
+  text-align: center;
+  word-break: keep-all;
+}
+
+@media (max-width: 700px) {
+  .name-card {
+    min-height: 120px;
+    font-size: 48px !important;
+  }
+}
+
+#townLabel {
+  font-size: 34px;
+  line-height: 1.1;
+  letter-spacing: .08em;
+}
+
+.answer-result {
+  width: min(1050px, 94vw);
+  min-height: min(720px, 90vh);
+  padding: 32px;
+  display: grid;
+  grid-template-columns: minmax(280px, .8fr) 1.2fr;
+  align-items: center;
+  gap: 42px;
+}
+
+.answer-visual .lion {
+  width: min(360px, 100%);
+  margin: auto;
+}
+
+.answer-copy h2,
+.question-card h2 {
+  margin: 8px 0 22px;
+  font-size: clamp(44px, 6vw, 78px);
+}
+
+.answer-copy p {
+  margin: 12px 0;
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 800;
+}
+
+.answer-copy > strong {
+  display: block;
+  margin: 24px 0;
+  font-size: clamp(38px, 5vw, 64px);
+  color: #d63b4a;
+}
+
+.answer-overlay.correct .answer-result { background: #e4ffe7; }
+.answer-overlay.wrong .answer-result { background: #ffe4ea; }
+
+.question-card {
+  width: min(700px, 92vw);
+  padding: 38px;
+  text-align: center;
+}
+
+.giant-question {
+  width: 180px;
+  height: 180px;
+  margin: -100px auto 28px;
+  display: grid;
+  place-items: center;
+  background: #ffd23f;
+  border: 7px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--ink);
+  font: 900 130px/1 monospace;
+}
+
+.event-actions { margin-top: 24px; }
+
+@media (max-width: 720px) {
+  .answer-result {
+    min-height: 92vh;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    overflow-y: auto;
+  }
+  .answer-visual .lion { width: min(210px, 70vw); }
+  #townLabel { font-size: 28px; }
+}
+
+.answer-overlay.correct #answerTitle {
+  color: #e02f43;
+}
+
+#answerChosen {
+  font-size: clamp(40px, 5vw, 70px);
+  font-weight: 900;
+}
+
+#answerCorrect:empty { display: none; }
+
+/* 各模式下方立即回饋改為醒目的兒童閱讀尺寸。 */
+.feedback {
+  min-height: 96px;
+  padding: 22px 28px;
+  display: flex;
+  align-items: center;
+  font-size: clamp(28px, 2.6vw, 42px);
+  line-height: 1.35;
+}
+
+/* 翻翻樂固定十張牌；名稱幾乎填滿整張文字牌。 */
+.flip-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  max-width: 1180px;
+}
+
+.flip-card .back.name-back {
+  padding: 8px;
+  font-size: clamp(34px, 3.3vw, 58px);
+  font-weight: 900;
+  line-height: 1.12;
+  text-align: center;
+  word-break: keep-all;
+}
+
+.sequence-options .choice-card > strong {
+  display: block;
+  padding: 12px 6px;
+  font-size: clamp(30px, 3vw, 48px);
+  line-height: 1.15;
+}
+
+.map-panel {
+  margin-top: 34px;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: minmax(220px, .55fr) 1.45fr;
+  align-items: center;
+  gap: 28px;
+  background: #fff8dc;
+}
+
+.map-copy h2 {
+  margin: 4px 0 12px;
+  font-size: clamp(30px, 4vw, 52px);
+}
+
+.map-copy p:last-child {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.map-panel img {
+  display: block;
+  width: 100%;
+  max-height: 520px;
+  object-fit: contain;
+  border: 4px solid var(--ink);
+  background: #c9efff;
+}
+
+.town-card.completed {
+  filter: grayscale(1);
+  opacity: .52;
+}
+
+.town-card.completed::after {
+  content: "✓ 已過關";
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 5px 8px;
+  color: white;
+  background: #17223b;
+  border: 2px solid white;
+  font-size: 15px;
+  font-weight: 900;
+}
+
+/* 遊戲首頁：Q 版風獅爺電玩主視覺。 */
+body { background-color:#75d7ef; background-image:radial-gradient(circle at 12px 12px,#ffffff3d 3px,transparent 4px),linear-gradient(180deg,#69d4f4 0,#b9f1ff 48%,#f8e6a3 100%); background-size:32px 32px,100% 100%; background-attachment:fixed; }
+.game-bar { background:linear-gradient(180deg,#164c8f,#102f66); border-bottom-color:#ffcc34; box-shadow:0 6px 0 #10254d,0 10px 20px #1639683d; }
+.brand-badge { width:42px;height:42px;display:grid;place-items:center;color:#8b351d;background:#ffd34a;border:3px solid #fff4b6;border-radius:50%;box-shadow:0 3px 0 #9b451c;font-size:22px; }
+.hero-card { position:relative;min-height:clamp(500px,63vw,700px);padding:clamp(32px,6vw,74px);align-items:center;isolation:isolate;border-width:7px;border-radius:28px;background-image:linear-gradient(90deg,#12396cd9 0%,#12396cba 36%,transparent 67%),url('assets/home/wind-lion-hero.png?v=20260815-1');background-size:cover;background-position:center;box-shadow:12px 14px 0 #15315f,0 24px 45px #16416b4f; }
+.hero-copy { max-width:600px;color:white; }
+.hero-copy .eyebrow { color:#ffe267;font-size:clamp(14px,1.7vw,20px); }
+.hero-card h1 { margin:0 0 18px;color:white;font-size:clamp(62px,9vw,112px);line-height:.82;letter-spacing:-.06em;text-shadow:0 5px 0 #102959,5px 8px 0 #e45b34; }
+.hero-card h1 span { color:#ffdc4e; }
+.hero-lead { margin:28px 0 24px;font-size:clamp(19px,2.3vw,28px);line-height:1.45;text-shadow:0 2px 0 #102959; }
+.start-btn { display:inline-flex;align-items:center;gap:16px;padding:16px 28px;color:#17315f;background:linear-gradient(#ffe976,#ffc92f);border:5px solid white;border-radius:18px;box-shadow:0 7px 0 #9c4f20,0 11px 0 #122d58;font-size:clamp(24px,3vw,36px);font-weight:900;text-decoration:none;transition:transform .15s,filter .15s; }
+.start-btn:hover,.start-btn:focus-visible { transform:translateY(-3px) scale(1.02);filter:brightness(1.08);outline:4px solid #78eaff; }
+.hero-card .legend { margin-top:28px; }
+.hero-card .legend span { border-color:#7fdcf3;border-radius:999px;background:#0c3269d9; }
+.hero-spark { position:absolute;z-index:-1;color:#ffe653;filter:drop-shadow(0 3px 0 #a64c22);animation:heroFloat 2.3s ease-in-out infinite alternate; }
+.spark-one { top:15%;left:49%;font-size:54px; }.spark-two { bottom:13%;left:43%;font-size:36px;animation-delay:-.8s; }
+@keyframes heroFloat { to { transform:translateY(-12px) rotate(12deg) scale(1.12); } }
+.level-heading { display:flex;align-items:end;justify-content:space-between;gap:24px;margin:48px 4px 18px; }
+.level-heading h2 { margin:0;font-size:clamp(31px,4vw,50px);color:#122d58;text-shadow:0 3px 0 white; }
+.level-heading p:last-child { margin:0 0 7px;padding:9px 14px;background:#fff7c9;border:3px solid #17315f;border-radius:999px;font-weight:900; }
+.town-card { overflow:hidden;border-radius:18px;box-shadow:0 8px 0 var(--shadow),0 13px 20px #16385f3b; }
+.town-card::before { content:'';position:absolute;inset:0 0 auto;height:9px;background:#ffffff8a; }
+.town-card:hover,.town-card:focus-visible { transform:translateY(-7px);box-shadow:0 15px 0 var(--shadow),0 20px 25px #16385f47; }
+.stage-num { color:#17223b8c; }
+@media (max-width:720px) {
+  .hero-card { min-height:690px;padding:28px 22px 36px;align-items:flex-start;background-image:linear-gradient(180deg,#12396dd9 0%,#12396d91 44%,transparent 70%),url('assets/home/wind-lion-hero.png?v=20260815-1');background-position:63% center; }
+  .hero-card h1 { font-size:clamp(56px,18vw,78px); }.hero-lead { max-width:92%; }.hero-card .legend { position:static;margin-top:24px;gap:6px; }.hero-card .legend span { padding:5px 8px;font-size:12px; }.hero-spark { display:none; }
+  .level-heading { align-items:flex-start;flex-direction:column;margin-top:36px;gap:10px; }
+}
+
+/* 正式版旅程：玩家設定、金門地圖、全破結局與排行榜。 */
+.journey-preview { margin-top:38px;padding:20px;display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;color:white;background:#17315f;font:900 clamp(16px,2vw,24px)/1.3 "Courier New","Noto Sans TC",monospace; }
+.journey-preview span { padding:9px 12px;background:#245994;border:3px solid #7fe8ff; }.journey-preview b { color:#ffd33d; }
+.setup-panel { width:min(1080px,96vw);margin:auto;padding:clamp(22px,4vw,52px);background:#fff8dc; }
+.setup-panel h1 { margin:10px 0 28px;font-size:clamp(38px,6vw,72px);color:#17315f; }
+.name-field { display:block;max-width:700px;margin:0 auto 34px; }.name-field span,.avatar-fieldset legend { display:block;margin-bottom:10px;font-size:clamp(23px,3vw,34px);font-weight:900; }
+.name-field input { width:100%;padding:16px 18px;color:#17223b;background:white;border:6px solid #17223b;box-shadow:6px 6px 0 #31508b;font:900 clamp(25px,3vw,36px)/1.2 inherit; }.name-field small { display:block;margin-top:12px;font-size:16px;font-weight:700; }
+.avatar-fieldset { margin:0;padding:0;border:0; }.avatar-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:20px; }
+.avatar-card { position:relative;display:block;padding:10px 10px 18px;text-align:center;background:white;border:6px solid #17223b;box-shadow:7px 7px 0 #31508b;cursor:pointer; }
+.avatar-card input { position:absolute;top:12px;left:12px;width:27px;height:27px;accent-color:#ef476f; }.avatar-card:has(input:checked) { outline:8px solid #ffd33d;transform:translateY(-5px); }
+.avatar-art { display:block;width:100%;aspect-ratio:1/1.12;background-image:url('assets/characters/eurasian-otter-selection.png?v=20260815-1');background-size:300% 100%;background-repeat:no-repeat;image-rendering:pixelated;border:3px solid #17315f; }
+.avatar-map { background-position:50% center; }.avatar-camera { background-position:100% center; }
+.avatar-card strong,.avatar-card small { display:block; }.avatar-card strong { margin-top:12px;font-size:clamp(25px,3vw,38px); }.avatar-card small { margin-top:5px;font-size:17px;font-weight:800; }
+.setup-error { min-height:32px;margin:24px 0 8px;color:#c52f4c;text-align:center;font-size:22px;font-weight:900; }.setup-submit { display:block;margin:0 auto; }
+.player-strip { padding:14px 20px;display:grid;grid-template-columns:84px 1fr auto auto;align-items:center;gap:16px;background:#17315f;color:white; }
+.mini-player { width:78px;height:78px;background-image:url('assets/characters/eurasian-otter-selection.png?v=20260815-1');background-size:300% 100%;background-repeat:no-repeat;background-color:#bdefff;border:4px solid #ffd33d;image-rendering:pixelated; }.player-strip small,.player-strip strong { display:block; }.player-strip small { color:#9ee8ff;font-weight:900; }.player-strip strong { font-size:30px; }.map-progress { padding:8px 14px;text-align:center;background:#0d2449;border:3px solid #76dcff; }.map-progress b { display:block;color:#ffd33d;font-size:27px; }
+.map-screen .level-heading h1 { margin:0;font-size:clamp(38px,5vw,64px);color:#13294b; }
+.town-card.completed { opacity:.58;filter:grayscale(.75); }.town-card.completed::after { content:"✓ 本次已過關";font-family:"Courier New","Noto Sans TC",monospace; }
+.ending-screen { width:100%; }.ending-movie { position:relative;width:min(1280px,96vw);min-height:min(720px,72vw);margin:auto;overflow:hidden;background:#071a33; }
+.ending-scene { position:absolute;inset:0;background:url('assets/ending/all-clear-otters.png?v=20260815-1') center/cover no-repeat;image-rendering:pixelated;animation:endingPan 6.5s ease-out both; }
+.ending-message { position:absolute;z-index:4;left:50%;top:9%;width:min(820px,86%);padding:18px 25px;transform:translateX(-50%);text-align:center;color:white;background:#102e66df;border:6px solid white;box-shadow:8px 8px 0 #071a33;animation:endingTitle 1.2s 1.1s steps(6,end) both; }
+.ending-message .eyebrow { color:#ffe55c; }.ending-message h1 { margin:4px 0 12px;font-size:clamp(38px,6vw,78px);line-height:1; }.ending-message p:last-child { margin:0;font-size:clamp(18px,2vw,28px);font-weight:800; }
+.ending-curtain { position:absolute;z-index:5;top:0;bottom:0;width:51%;background:#071a33;animation:curtainOpen 1.1s .25s steps(8,end) forwards; }.ending-curtain-left { left:0;transform-origin:left; }.ending-curtain-right { right:0;transform-origin:right; }
+.skip-ending { position:absolute;z-index:6;right:18px;bottom:18px;padding:10px 14px;color:white;background:#0c2859d9;border:3px solid white;font:900 16px inherit;cursor:pointer; }
+.movie-finished .ending-message { opacity:0;transition:opacity .35s; }.movie-finished .skip-ending { display:none; }
+@keyframes curtainOpen { to { width:0; } } @keyframes endingPan { from { transform:scale(1.12);filter:brightness(.55) } to { transform:scale(1);filter:brightness(1) } } @keyframes endingTitle { from { opacity:0;transform:translate(-50%,-25px) scale(.8) } to { opacity:1;transform:translate(-50%,0) scale(1) } }
+.final-results { width:min(1040px,96vw);margin:32px auto;padding:clamp(24px,5vw,54px);text-align:center;background:#fff8dc; }.final-results h1 { margin:5px;font-size:clamp(44px,6vw,78px); }.final-score { margin:24px auto;padding:20px;color:white;background:#17315f;border:6px solid #071a33;box-shadow:7px 7px 0 #31508b; }.final-score span,.final-score small { display:block;font-size:22px;font-weight:900; }.final-score strong { display:block;color:#ffd33d;font:900 clamp(70px,11vw,130px)/1 "Courier New",monospace; }.final-score small { margin-top:8px;color:#9ee8ff; }
+.leaderboard { margin:32px 0;text-align:left; }.leaderboard h2 { margin-bottom:4px;font-size:38px; }.leaderboard p { margin-top:0;font-weight:700; }.leaderboard ol { padding:0;list-style:none;counter-reset:none; }.leaderboard li { display:grid;grid-template-columns:58px 1fr auto;align-items:center;gap:14px;margin:8px 0;padding:12px 16px;background:white;border:4px solid #17223b;font-size:clamp(20px,2.5vw,30px);font-weight:900; }.leaderboard li b { width:46px;height:46px;display:grid;place-items:center;color:white;background:#2463eb; }.leaderboard li strong { color:#d63b4a; }.leaderboard li.current-run { background:#fff1a8;outline:5px solid #ef6c45; }
+@media (max-width:760px) { .avatar-grid{grid-template-columns:1fr}.avatar-card{display:grid;grid-template-columns:42% 1fr;align-items:center}.avatar-card .avatar-art{grid-row:1/3}.avatar-card strong,.avatar-card small{margin-left:12px}.player-strip{grid-template-columns:68px 1fr}.mini-player{width:64px;height:64px}.map-progress,.player-strip .guide-btn{grid-column:1/-1}.ending-movie{min-height:690px}.ending-scene{background-position:62% center}.ending-message{top:5%}.journey-preview b{transform:rotate(90deg)} }
+@media (prefers-reduced-motion:reduce) { .ending-scene,.ending-message,.ending-curtain{animation-duration:.01ms!important;animation-delay:0s!important}.ending-curtain{display:none} }
+
+/* 金門小島像素背景與新版關卡微調。 */
+body { background:#64c9ef url('assets/backgrounds/kinmen-island-pixel.png?v=20260815-1') center bottom/cover fixed no-repeat; }
+main { position:relative; }
+.setup-panel,.player-strip,.map-panel,.game-board,.guide-heading,.guide-card,.final-results { backdrop-filter:none; }
+.avatar-card { padding:10px; }.avatar-card .avatar-art { aspect-ratio:1/1.12; }.avatar-card strong,.avatar-card small { display:none; }
+.sequence-preview,.sequence-options { grid-template-columns:repeat(4,minmax(0,1fr));max-width:1000px; }
+.sequence-item { position:relative;min-width:0; }.sequence-number { position:absolute;z-index:2;top:8px;left:8px;width:42px;height:42px;display:grid;place-items:center;color:#17223b;background:#ffd23f;border:4px solid #17223b;box-shadow:3px 3px 0 #31508b;font:900 24px/1 "Courier New",monospace; }
+@media (max-width:760px) { .avatar-card{display:block}.avatar-card .avatar-art{width:100%;grid-row:auto}.sequence-preview,.sequence-options{grid-template-columns:repeat(2,minmax(0,1fr))} }
+
+@media (max-width: 850px) {
+  .flip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .map-panel { grid-template-columns: 1fr; }
+}
+
+.memory-preview-bar {
+  margin: 0 auto 20px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  background: #fff4b8;
+  border: 4px solid var(--ink);
+}
+
+.memory-preview-bar strong {
+  font-size: clamp(28px, 3vw, 46px);
+}
+
+.preview-card {
+  pointer-events: none;
+}
+
+.fragment-layout {
+  text-align: center;
+}
+
+.fragment-clue {
+  margin: 0 auto 20px;
+  padding: 14px 20px;
+  max-width: 900px;
+  background: #fff4b8;
+  border: 4px solid var(--ink);
+  font-size: clamp(26px, 3vw, 42px);
+  font-weight: 900;
+}
+
+.fragment-window {
+  position: relative;
+  width: min(360px, 70vw);
+  aspect-ratio: 3 / 4;
+  margin: 0 auto 24px;
+  overflow: hidden;
+  background: #050505;
+  border: 6px solid var(--ink);
+  box-shadow: 7px 7px 0 #31508b;
+}
+
+.fragment-window .lion {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 200%;
+  aspect-ratio: auto;
+  padding: 5%;
+  border: 0;
+}
+
+.fragment-window.q1 .lion { transform: translateX(-50%); }
+.fragment-window.q2 .lion { transform: translateY(-50%); }
+.fragment-window.q3 .lion { transform: translate(-50%, -50%); }
+
+.fragment-answers {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.fragment-question {
+  margin: 18px 0;
+  font-size: clamp(28px, 3vw, 44px);
+  font-weight: 900;
+}
+
+.fragment-choice {
+  padding: 7px;
+  background: white;
+  border: 5px solid var(--ink);
+  box-shadow: 5px 5px 0 #31508b;
+  cursor: pointer;
+}
+
+.fragment-choice .lion {
+  width: 100%;
+  border: 0;
+}
+
+.fragment-choice:disabled {
+  opacity: .34;
+  filter: grayscale(1);
+}
+
+.fragment-reveal {
+  margin: 24px auto 0;
+  padding: 18px;
+  max-width: 900px;
+  color: #d92f45;
+  background: #fff4b8;
+  border: 5px solid var(--ink);
+  font-size: clamp(38px, 5vw, 68px);
+  font-weight: 900;
+}
+
+@media (max-width: 650px) {
+  .memory-preview-bar { flex-direction: column; }
+  .fragment-answers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* 風獅爺圖鑑：沿用遊戲的明亮電玩風格，圖片與文字都可點開放大。 */
+.hero-actions { display:flex;align-items:center;gap:14px;flex-wrap:wrap; }
+.guide-btn { min-height:70px;padding:14px 22px;color:white;background:#17315fe8;border:5px solid white;border-radius:18px;box-shadow:0 7px 0 #071a3d;font:900 clamp(20px,2.2vw,29px)/1.2 inherit;cursor:pointer; }
+.guide-btn:hover,.guide-btn:focus-visible { transform:translateY(-3px);outline:4px solid #ffe267; }
+.guide-screen { padding-bottom:40px; }
+.guide-heading { display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:28px;margin-bottom:22px;padding:24px 28px;background:#fff8dc;border:5px solid var(--ink);border-radius:22px;box-shadow:8px 8px 0 #31508b; }
+.guide-heading h1 { margin:0;color:#17315f;font-size:clamp(42px,6vw,76px);line-height:1; }
+.guide-heading p:last-child { margin:12px 0 0;max-width:720px;font-size:clamp(18px,2vw,26px);font-weight:800;line-height:1.5; }
+.guide-count { width:126px;height:126px;display:grid;place-content:center;text-align:center;color:#17315f;background:#ffd23f;border:5px solid var(--ink);border-radius:50%;box-shadow:5px 5px 0 #ef6c45; }
+.guide-count strong,.guide-count span { display:block; }.guide-count strong { font-size:48px;line-height:.9; }.guide-count span { margin-top:7px;font-weight:900; }
+.guide-tip { margin:0 0 24px;padding:15px 20px;background:#d7f9dd;border:4px solid #176c3a;font-size:clamp(18px,2vw,25px);line-height:1.45; }
+.guide-tip span { display:inline-grid;width:34px;height:34px;margin-right:8px;place-items:center;color:white;background:#176c3a;border-radius:50%;font-weight:900; }
+.guide-grid { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px; }
+.guide-card { min-width:0;padding:9px 9px 15px;color:var(--ink);background:#fffdf2;border:5px solid var(--ink);border-radius:17px;box-shadow:6px 7px 0 #31508b;font:inherit;cursor:pointer;transition:transform .14s,box-shadow .14s; }
+.guide-card:hover,.guide-card:focus-visible { transform:translateY(-7px);box-shadow:6px 14px 0 #31508b;outline:5px solid #ffd23f; }
+.guide-card-image { display:grid;place-items:center;aspect-ratio:3/4;overflow:hidden;background:#050505;border:3px solid var(--ink);border-radius:9px; }
+.guide-card img { width:100%;height:100%;object-fit:contain; }
+.guide-card strong { display:block;margin-top:12px;font-size:clamp(22px,2.3vw,32px);line-height:1.2; }
+.guide-card small { display:inline-block;margin-top:7px;padding:4px 8px;color:white;background:#2463eb;border-radius:999px;font-size:15px;font-weight:900; }
+.modal-open { overflow:hidden; }
+.guide-overlay { overflow-y:auto; }
+.guide-detail { position:relative;width:min(1120px,95vw);max-height:94vh;padding:32px;display:grid;grid-template-columns:minmax(300px,.9fr) 1.1fr;gap:38px;align-items:center;background:#fff8dc;border-radius:22px;overflow-y:auto; }
+.guide-close { position:absolute;z-index:2;top:14px;right:14px;width:62px;height:62px;color:white;background:#d93854;border:4px solid var(--ink);border-radius:50%;box-shadow:4px 4px 0 var(--ink);font:900 42px/1 inherit;cursor:pointer; }
+.guide-detail-image { display:grid;place-items:center;min-height:0;height:min(76vh,720px);padding:12px;background:#050505;border:6px solid var(--ink);border-radius:16px; }
+.guide-detail-image img { width:100%;height:100%;object-fit:contain; }
+.guide-detail-copy h2 { margin:5px 0 24px;color:#d83d50;font-size:clamp(46px,6vw,82px);line-height:1.12; }
+.guide-look { padding:20px;background:white;border:4px solid var(--ink);font-size:clamp(24px,2.6vw,38px);line-height:1.45; }
+.guide-look strong { color:#2463eb;font-size:1.08em; }
+.guide-position { font-size:22px;font-weight:900; }
+.guide-detail-actions { display:flex;gap:15px;flex-wrap:wrap;margin-top:24px; }
+@media (max-width:900px) { .guide-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.guide-heading{grid-template-columns:1fr auto}.guide-heading>.pixel-btn{grid-column:1/-1;justify-self:start}.guide-detail{grid-template-columns:1fr}.guide-detail-image{height:min(48vh,480px)} }
+@media (max-width:650px) { .hero-actions>*{width:100%;justify-content:center}.guide-heading{grid-template-columns:1fr;padding:18px}.guide-count{width:auto;height:auto;padding:12px;border-radius:16px}.guide-count strong{font-size:36px}.guide-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.guide-card{padding:6px 6px 12px;border-width:4px}.guide-card strong{font-size:20px}.guide-detail{display:block;padding:72px 16px 20px}.guide-detail-image{height:42vh}.guide-detail-copy h2{margin-top:20px;font-size:42px}.guide-look{font-size:23px}.guide-detail-actions .pixel-btn{width:100%;font-size:25px!important}.guide-close{position:fixed;top:28px;right:28px} }
+
+/* 像素冒險風格：方塊、格狀、2D 橫向闖關語言。 */
+:root { --pixel-navy:#13294b;--pixel-yellow:#ffd33d;--pixel-edge:#071a33; }
+html { scroll-behavior:smooth; }
+body { background-color:#6fd0ed;background-image:linear-gradient(#ffffff24 2px,transparent 2px),linear-gradient(90deg,#ffffff24 2px,transparent 2px),linear-gradient(180deg,#53c9ed,#baf2ff 55%,#7cd65d);background-size:32px 32px,32px 32px,100% 100%; }
+.game-bar { border-bottom:8px solid var(--pixel-yellow);box-shadow:0 6px 0 var(--pixel-edge); }
+.brand,.hud,.eyebrow,.stage-num,.pixel-btn,.start-btn,.progress-pill { font-family:"Courier New","Noto Sans TC",monospace; }
+.brand-badge { border-radius:0;border:4px solid white;box-shadow:4px 4px 0 #7c3218; }
+.brand small,.hud span { border-radius:0;box-shadow:2px 2px 0 #071a33; }
+.hero-card { min-height:clamp(500px,56vw,660px);border:8px solid var(--pixel-edge);border-radius:0;background-image:linear-gradient(90deg,#092e60e6 0%,#092e60c9 34%,transparent 61%),url('assets/home/wind-lion-hero-pixel-v2.png?v=20260815-1');background-position:center;background-size:cover;image-rendering:pixelated;box-shadow:12px 12px 0 #24568a,18px 18px 0 var(--pixel-edge); }
+.hero-card::after { content:"";position:absolute;inset:8px;border:3px solid #80e8ff;pointer-events:none; }
+.hero-card h1 { font-family:"Courier New","Noto Sans TC",monospace;font-size:clamp(60px,8.3vw,106px);line-height:.86;letter-spacing:-.08em;text-shadow:5px 0 0 #102959,-5px 0 0 #102959,0 5px 0 #102959,0 -5px 0 #102959,8px 9px 0 #dc5033; }
+.hero-lead { max-width:560px;padding:10px 12px;background:#0a2e62d9;border-left:7px solid #ffd33d;text-shadow:none; }
+.start-btn,.guide-btn { border-radius:0;border:6px solid white;box-shadow:0 7px 0 #9c4f20,7px 14px 0 #071a33; }
+.hero-card .legend span { border-radius:0;border-width:3px;box-shadow:3px 3px 0 #071a33; }
+.hero-spark { display:none; }
+.pixel-float { position:absolute;width:18px;height:18px;background:#ffe54c;box-shadow:18px 0 #ffe54c,-18px 0 #ffe54c,0 18px #ffe54c,0 -18px #ffe54c;animation:pixelBlink 1.2s steps(2,end) infinite; }
+.pixel-float-one { top:22%;left:47%; }.pixel-float-two { bottom:20%;left:42%;transform:scale(.65);animation-delay:-.6s; }
+@keyframes pixelBlink { 50% { opacity:.25; } }
+.level-heading h2 { font-family:"Courier New","Noto Sans TC",monospace;text-shadow:4px 4px 0 white; }
+.level-heading p:last-child { border-radius:0;box-shadow:4px 4px 0 var(--pixel-edge); }
+.town-card { border-radius:0;border-width:6px;box-shadow:7px 7px 0 var(--pixel-edge);transition:transform .1s steps(2,end),box-shadow .1s steps(2,end); }
+.town-card::before { height:8px;background:repeating-linear-gradient(90deg,#ffffffaa 0 12px,transparent 12px 20px); }
+.town-card:hover,.town-card:focus-visible { transform:translate(-4px,-6px);box-shadow:11px 13px 0 var(--pixel-edge); }
+.pixel-panel,.pixel-btn,.instruction,.feedback,.progress-pill,.map-panel img,.guide-heading,.guide-card,.guide-card-image,.guide-detail,.guide-detail-image,.guide-close,.guide-count { border-radius:0; }
+.map-panel { box-shadow:8px 8px 0 #31508b; }
+@media (max-width:720px) {
+  .hero-card { min-height:740px;background-image:linear-gradient(180deg,#092e60ee 0%,#092e60b5 45%,transparent 72%),url('assets/home/wind-lion-hero-pixel-v2.png?v=20260815-1');background-position:58% center;box-shadow:7px 7px 0 #24568a,12px 12px 0 var(--pixel-edge); }
+  .hero-card h1 { font-size:clamp(54px,17vw,76px); }.pixel-float { display:none; }
+}
+
+/* 必須位於所有舊版 body 規則之後，使用金門小島背景取代藍綠漸層。 */
+body { background:#64c9ef url('assets/backgrounds/kinmen-island-pixel.png?v=20260815-1') center bottom/cover fixed no-repeat; }
