@@ -177,12 +177,13 @@
 }
 
 .flip-card .back.name-back {
-  padding: 8px;
-  font-size: clamp(34px, 3.3vw, 58px);
+  padding: 10px;
+  font-size: clamp(22px, 2vw, 32px);
   font-weight: 900;
-  line-height: 1.12;
+  line-height: 1.18;
   text-align: center;
-  word-break: keep-all;
+  word-break: break-all;
+  overflow-wrap: anywhere;
 }
 
 .sequence-options .choice-card > strong {
@@ -275,7 +276,7 @@ body { background-color:#75d7ef; background-image:radial-gradient(circle at 12px
 .setup-panel { width:min(1080px,96vw);margin:auto;padding:clamp(22px,4vw,52px);background:#fff8dc; }
 .setup-panel h1 { margin:10px 0 28px;font-size:clamp(38px,6vw,72px);color:#17315f; }
 .name-field { display:block;max-width:700px;margin:0 auto 34px; }.name-field span,.avatar-fieldset legend { display:block;margin-bottom:10px;font-size:clamp(23px,3vw,34px);font-weight:900; }
-.name-field input { width:100%;padding:16px 18px;color:#17223b;background:white;border:6px solid #17223b;box-shadow:6px 6px 0 #31508b;font:900 clamp(25px,3vw,36px)/1.2 inherit; }.name-field small { display:block;margin-top:12px;font-size:16px;font-weight:700; }
+.name-field input { width:100%;padding:16px 18px;color:#17223b;background:white;border:6px solid #17223b;box-shadow:6px 6px 0 #31508b;font-family:inherit;font-size:clamp(23px,3vw,34px);font-weight:900;line-height:1.2; }.name-field input::placeholder { color:#6b7280;opacity:1;font-family:inherit;font-size:inherit;font-weight:900; }.name-field small { display:block;margin-top:12px;font-size:16px;font-weight:700; }
 .avatar-fieldset { margin:0;padding:0;border:0; }.avatar-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:20px; }
 .avatar-card { position:relative;display:block;padding:10px 10px 18px;text-align:center;background:white;border:6px solid #17223b;box-shadow:7px 7px 0 #31508b;cursor:pointer; }
 .avatar-card input { position:absolute;top:12px;left:12px;width:27px;height:27px;accent-color:#ef476f; }.avatar-card:has(input:checked) { outline:8px solid #ffd33d;transform:translateY(-5px); }
